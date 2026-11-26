@@ -36,7 +36,7 @@ namespace Opus\Csv;
  */
 class CsvImporter
 {
-    public function import()
+    public function import(): int
     {
         // TODO import
         return 0;
