@@ -1,0 +1,63 @@
+{
+  "name": "opus4-repo/opus4-csv",
+  "description": "OPUS 4 CSV import and export",
+  "license": "GPL-2.0+",
+  "type": "library",
+  "keywords": [
+    "opus4",
+    "import",
+    "export",
+    "csv"
+  ],
+  "homepage": "https://www.opus-repository.org",
+  "require": {
+    "php": ">=8.1",
+    "ext-dom": "*",
+    "ext-simplexml": "*",
+    "opus4-repo/opus4-common": "dev-master as 4.11",
+    "opus4-repo/opus4-app-common": "dev-main as 4.11",
+    "opus4-repo/opus4-import": "dev-importer36 as 4.11",
+    "symfony/console": "*",
+    "symfony/filesystem": "*",
+    "symfony/http-client": "*"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "10.*",
+    "opus4-repo/codesniffer": "dev-laminas",
+    "opus4-repo/framework": "dev-master as 4.11"
+  },
+  "config": {
+    "allow-plugins": {
+      "dealerdirect/phpcodesniffer-composer-installer": true
+    }
+  },
+  "autoload": {
+    "psr-4": {
+      "Opus\\Csv\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "OpusTest\\Csv\\": "test/"
+    }
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true,
+  "scripts": {
+    "check": [
+      "@cs-check",
+      "@test"
+    ],
+    "check-full": [
+      "@prepare",
+      "@cs-report",
+      "@test-coverage"
+    ],
+    "prepare": "mkdir -p build",
+    "test": "phpunit --colors=always --log-junit build/phpunit.xml",
+    "test-coverage": "phpunit --log-junit build/phpunit.xml --colors=always --coverage-html build/coverage/ --coverage-clover build/coverage/clover.xml",
+    "cs-check": "phpcs -n -p",
+    "cs-report": "phpcs -n --report=checkstyle --report-file=build/checkstyle.xml",
+    "cs-fix": "phpcbf"
+  }
+}
